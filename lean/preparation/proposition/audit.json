@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The comparison excludes zero and one and admits two. No parity or primality restriction is applied at the outer binder.",
+      "clause": "outer-domain",
+      "conclusion": "For each admissible n, the consequent is the equivalence between A049591 membership and absence of a prime in the specified gap.",
+      "definitions": "The source's n > 1 is read in the natural numbers and Lean writes the same comparison with its arguments reversed.",
+      "dependencies": "This obligation uses the order on Lean natural numbers. The remaining obligations supply the two predicates whose equivalence is asserted.",
+      "hypotheses": "The outer implication has the single hypothesis 1 < n. The natural-number binder allows composite and even inputs.",
+      "nonvacuity": "The source lists seven among its terms, and seven is in the stated domain. The universal comparison also applies to composite inputs.",
+      "quantifiers": "The leading binder quantifies over every natural number n and places 1 < n before the whole biconditional.",
+      "scope_and_credit": "The domain comes from the words 'all n > 1' in Benoit Cloitre's 13 April 2002 comment in OEIS A049591.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible input n = 2 the count includes both one and two. The zero input is outside the source domain.",
+      "clause": "positive-divisor-count",
+      "conclusion": "Lean adds the square of the divisor cardinality to n. Thus the square applies to the count before addition.",
+      "definitions": "The archived A000005 link defines tau(n) as the number of divisors. On this domain, the cardinality of Nat.divisors n counts exactly those positive divisors.",
+      "dependencies": "Mathlib supplies Nat.divisors and finite-set cardinality. The archived comment identifies the corresponding arithmetic function by its A000005 link.",
+      "hypotheses": "The outer comparison 1 < n ensures n is positive, so the usual finite set of positive divisors is available.",
+      "nonvacuity": "Every admissible n has the distinct positive divisors one and n, so the gap length given by the square is positive.",
+      "quantifiers": "The same universally quantified n supplies the argument of the divisor count and both interval endpoints.",
+      "scope_and_credit": "Cloitre specifies A000005 in the 2002 conjecture. The A049591 entry heading supplies the separate membership predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural number two is admissible as an input, but it fails Odd n. The addition stays in the natural numbers throughout the domain.",
+      "clause": "sequence-membership",
+      "conclusion": "The conjunction gives exactly the membership criterion in the entry heading, including the explicit oddness requirement.",
+      "definitions": "Odd n and Nat.Prime n give the first two conditions. Since n + 2 is greater than one, its nonprimality is equivalent to compositeness.",
+      "dependencies": "This translation uses Mathlib's Odd and Nat.Prime predicates and the elementary prime versus composite dichotomy above one.",
+      "hypotheses": "The outer hypothesis 1 < n guarantees n + 2 is greater than one, as required for the equivalence between composite and nonprime.",
+      "nonvacuity": "The OEIS entry illustrates membership with thirteen, citing its primality and the compositeness of fifteen.",
+      "quantifiers": "The left predicate concerns the same single n as the outer natural-number binder and the right predicate.",
+      "scope_and_credit": "The sequence heading defines membership and the AUTHOR section credits Labos Elemer. Cloitre's dated comment supplies the proposed characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime at either endpoint would fail one strict comparison and is therefore outside the interval.",
+      "clause": "prime-free-open-gap",
+      "conclusion": "Every prime p fails to satisfy both strict bounds at once. This is equivalent to there being no prime strictly in the stated interval.",
+      "definitions": "The chained inequalities mean the conjunction of two strict bounds. The right endpoint uses the square of the positive-divisor count.",
+      "dependencies": "The inner assertion uses Nat.Prime and the strict order on natural numbers, together with the cardinality identified with A000005.",
+      "hypotheses": "The inner implication considers precisely the natural p for which Nat.Prime p holds. The outer 1 < n assumption is still in force.",
+      "nonvacuity": "The interval at the source-listed member thirteen contains the interior integers fourteen, fifteen and sixteen. Its open bounds do permit interior candidates.",
+      "quantifiers": "For each admissible n, the inner binder ranges over all natural numbers p with primality as a guard, expressing the absence of a prime witness.",
+      "scope_and_credit": "The exact strict inequalities occur in Cloitre's paragraph four. The next-prime description in paragraph one is a distinct statement in the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are outside the conjecture, composite n remain in its domain and the two gap endpoints are excluded from the prime test.",
+      "clause": "universal-biconditional",
+      "conclusion": "The source presents the sequence as also giving all n with the prime-free gap property. Lean expresses this proposed exact characterization using a biconditional.",
+      "definitions": "The left side is A049591 membership from the entry name. The right side is the absence of a prime in the divisor-count gap from the 2002 comment.",
+      "dependencies": "The biconditional uses only the two stated predicates. The registered proposition contains no assertion about the later recurrence conjectures or factorial quotient question.",
+      "hypotheses": "The equivalence is asserted under 1 < n. Primality of n occurs inside membership and is never assumed for the gap condition.",
+      "nonvacuity": "The cited TrureTuring result gives n = 529 as an admissible input satisfying the gap predicate and failing membership, so the implication from the gap condition has an actual test case.",
+      "quantifiers": "The universal quantifier on n encloses both directions of the equivalence. The universal quantifier on p occurs only inside the gap predicate.",
+      "scope_and_credit": "Benoit Cloitre proposed the conjecture in 2002. The cited TrureTuring declaration negates the full biconditional by refuting the implication from gap condition to membership.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bbcaff9cadf46b7ef7c5e611826774cfa732dc2dc0aa0501476c707e1f1ea906",
+  "repository": "lean4human/L4H-20261210-150743-8CB5-cloitre-a049591-divisor-count-prime-gap",
+  "reviewer_operation": "site-review-DNKpaCOVxyXnkus-OrXioWoVLXnPg3kIcb24gFLVRvM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived NAME gives the whole membership condition, and COMMENTS paragraph four gives the range n > 1, the prime variable, both strict inequalities and the A000005 divisor count. The frozen proposition expresses the complete characterization with both directions under the same outer range. Paragraph five's recurrence conjectures and paragraph six's quotient question concern separate statements.",
+  "source_digest": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89",
+  "target_id": "proposition"
+}

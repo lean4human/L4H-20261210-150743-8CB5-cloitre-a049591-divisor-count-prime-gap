@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n>1$, let $\\tau(n)$ be the number of positive divisors of $n$.",
+      "id": "outer-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $n>1$, let $\\tau(n)$ be the number of positive divisors of $n$.",
+      "id": "positive-divisor-count",
+      "lean_fragment": "n < p ∧ p < n + (Nat.divisors n).card ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The terms of OEIS A049591 are the odd primes $n$ for which $n+2$ is composite.",
+      "id": "sequence-membership",
+      "lean_fragment": "Odd n ∧ Nat.Prime n ∧ ¬ Nat.Prime (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is no prime $p$ with $n<p<n+\\tau(n)^2$.",
+      "id": "prime-free-open-gap",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →\n        ¬ (n < p ∧ p < n + (Nat.divisors n).card ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Cloitre conjectured that, for every natural number $n>1$, $n$ belongs to A049591 if and only if there is no prime $p$ with $n<p<n+\\tau(n)^2$.",
+      "id": "universal-biconditional",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n    ((Odd n ∧ Nat.Prime n ∧ ¬ Nat.Prime (n + 2)) ↔\n      (∀ p : ℕ, Nat.Prime p →\n        ¬ (n < p ∧ p < n + (Nat.divisors n).card ^ 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3caa4451010b80962b99952621a028f4eef3594e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the entire universal equivalence between membership in the sequence and the absence of a prime in the stated open interval.",
+      "credit": "OEIS credits Labos Elemer for the sequence. Benoit Cloitre proposed the characterization on 13 April 2002. TrureTuring contributors later formalized its refutation using 529.",
+      "motivation": "Cloitre proposed that a prime-free interval, with length determined by the square of a divisor count, could characterize OEIS A049591.",
+      "statement": "For each natural number $n>1$, let $\\tau(n)$ be the number of positive divisors of $n$. The terms of OEIS A049591 are the odd primes $n$ for which $n+2$ is composite.\n\nCloitre conjectured that, for every natural number $n>1$, $n$ belongs to A049591 if and only if there is no prime $p$ with $n<p<n+\\tau(n)^2$.",
+      "title": "Cloitre’s divisor-count prime-gap conjecture for OEIS A049591"
+    },
+    "zh": {
+      "contribution": "Lean 将数列成员条件与指定开区间内无素数的条件写成一个全称等价命题，量化范围是所有大于一的自然数。",
+      "credit": "OEIS 条目署名 Labos Elemer。Benoit Cloitre 于 2002 年 4 月 13 日提出该刻画。TrureTuring 贡献者随后用反例 529 形式化否证了这个猜想。",
+      "motivation": "Cloitre 提议用一个开区间内是否含有素数来刻画 OEIS A049591，区间长度取该整数正约数个数的平方。",
+      "statement": "对每个大于 $1$ 的自然数 $n$，记 $\\tau(n)$ 为 $n$ 的正约数个数。OEIS A049591 由使 $n+2$ 为合数的奇素数 $n$ 组成。\n\nCloitre 猜想，对每个大于 $1$ 的自然数 $n$，$n$ 属于 A049591 当且仅当不存在满足 $n<p<n+\\tau(n)^2$ 的素数 $p$。",
+      "title": "Cloitre 关于 OEIS A049591 的约数个数与素数间隙猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150743-8CB5-cloitre-a049591-divisor-count-prime-gap",
+  "review_scope": {
+    "boundary_cases": "Zero and one are excluded, two remains an admissible input and both interval endpoints are excluded. The domain guarantees that nonprime n + 2 is composite.",
+    "correspondence": {
+      "conclusion": "For every admissible n, membership in A049591 is equivalent to absence of any prime strictly between n and n plus the square of its divisor count.",
+      "correspondence": "The Lean expression expands the membership conjunction and quantifies over every natural p, using a primality guard and negating the conjunction of strict inequalities.",
+      "definitions": "The heading requires an odd prime n with composite n + 2, and the linked A000005 label identifies the positive-divisor count used in the gap length.",
+      "hypotheses": "The outer variable n is natural and strictly greater than one. The inner prime variable p is natural and both comparisons are strict.",
+      "reviewer": "site-review-DNKpaCOVxyXnkus-OrXioWoVLXnPg3kIcb24gFLVRvM",
+      "scope": "The target covers Cloitre's 13 April 2002 characterization in full. The recurrence conjectures and factorial-quotient question occur separately in COMMENTS paragraphs five and six.",
+      "source_statement": "The A049591 heading defines its terms. Benoit Cloitre's dated comment in COMMENTS paragraph four proposes that the sequence gives all n > 1 satisfying the stated absence of primes."
+    },
+    "dependencies": "The source's NAME and paragraph four plus its A000005 link supply all mathematical data. The target uses Mathlib natural-number primality, oddness and the cardinality of Nat.divisors.",
+    "domains": "Both variables use natural numbers. The bound n > 1 applies to both sides of the biconditional. The prime guard applies to the inner variable p.",
+    "nonvacuity": "The entry gives thirteen as a member, and the cited TrureTuring declaration gives 529 as an admissible input satisfying the gap condition while failing membership.",
+    "preparer": "site-publication-3caa4451010b80962b99952621a028f4eef3594e",
+    "reviewer": "site-review-DNKpaCOVxyXnkus-OrXioWoVLXnPg3kIcb24gFLVRvM",
+    "source_sha256": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89",
+    "target_digest": "fb50cff91108772b90b513869666f0c5e52c21dde9443cf33ace550ef7d290bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoit Cloitre"
+    ],
+    "locator": "A049591, COMMENTS, fourth paragraph, beginning “Sequence appears also to give all”. The sequence heading defines membership and the A000005 link in that paragraph identifies the divisor-count function.",
+    "path": "README.md",
+    "prior_credit": "Labos Elemer is credited for the sequence. Benoit Cloitre proposed the characterization in 2002. TrureTuring refuted the full characterization with the counterexample 529 in the cited Lean declaration.",
+    "revision": "3caa4451010b80962b99952621a028f4eef3594e",
+    "sha256": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89"
+  },
+  "source_digest": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89",
+  "sources": {
+    "README.md": {
+      "sha256": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    ((Odd n ∧ Nat.Prime n ∧ ¬ Nat.Prime (n + 2)) ↔\n      (∀ p : ℕ, Nat.Prime p →\n        ¬ (n < p ∧ p < n + (Nat.divisors n).card ^ 2)))\n",
+    "state": "preparing",
+    "target_digest": "fb50cff91108772b90b513869666f0c5e52c21dde9443cf33ace550ef7d290bd"
+  },
+  "target_id": "proposition"
+}
