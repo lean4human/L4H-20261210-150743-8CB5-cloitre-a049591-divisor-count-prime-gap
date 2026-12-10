@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150743-8CB5-cloitre-a049591-divisor-count-prime-gap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n>1$, let $\\tau(n)$ be the number of positive divisors of $n$. The terms of OEIS A049591 are the odd primes $n$ for which $n+2$ is composite.\n\nCloitre conjectured that, for every natural number $n>1$, $n$ belongs to A049591 if and only if there is no prime $p$ with $n<p<n+\\tau(n)^2$.",
+          "title": "Cloitre’s divisor-count prime-gap conjecture for OEIS A049591",
+          "value": "The proposed characterization would determine sequence membership from a divisor count and the absence of primes in an interval whose length is the square of that count."
+        },
+        "zh": {
+          "statement": "对每个大于 $1$ 的自然数 $n$，记 $\\tau(n)$ 为 $n$ 的正约数个数。OEIS A049591 由使 $n+2$ 为合数的奇素数 $n$ 组成。\n\nCloitre 猜想，对每个大于 $1$ 的自然数 $n$，$n$ 属于 A049591 当且仅当不存在满足 $n<p<n+\\tau(n)^2$ 的素数 $p$。",
+          "title": "Cloitre 关于 OEIS A049591 的约数个数与素数间隙猜想",
+          "value": "若该刻画成立，即可用一个整数的正约数个数，以及以该个数的平方为长度的开区间内有无素数，判断该整数是否属于数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoit Cloitre"
+        ],
+        "locator": "A049591, COMMENTS, fourth paragraph, beginning “Sequence appears also to give all”. The sequence heading defines membership and the A000005 link in that paragraph identifies the divisor-count function.",
+        "path": "README.md",
+        "prior_credit": "Labos Elemer is credited for the sequence. Benoit Cloitre proposed the characterization in 2002. TrureTuring refuted the full characterization with the counterexample 529 in the cited Lean declaration.",
+        "revision": "3caa4451010b80962b99952621a028f4eef3594e",
+        "sha256": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89"
+      },
+      "state": "preparing",
+      "target_digest": "fb50cff91108772b90b513869666f0c5e52c21dde9443cf33ace550ef7d290bd"
+    }
+  }
 }
