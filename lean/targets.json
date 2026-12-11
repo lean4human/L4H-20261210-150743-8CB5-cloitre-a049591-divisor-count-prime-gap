@@ -24,6 +24,30 @@
           "value": "若该刻画成立，即可用一个整数的正约数个数，以及以该个数的平方为长度的开区间内有无素数，判断该整数是否属于数列。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one are excluded, two remains an admissible input and both interval endpoints are excluded. The domain guarantees that nonprime n + 2 is composite.",
+        "correspondence": {
+          "conclusion": "For every admissible n, membership in A049591 is equivalent to absence of any prime strictly between n and n plus the square of its divisor count.",
+          "correspondence": "The Lean expression expands the membership conjunction and quantifies over every natural p, using a primality guard and negating the conjunction of strict inequalities.",
+          "definitions": "The heading requires an odd prime n with composite n + 2, and the linked A000005 label identifies the positive-divisor count used in the gap length.",
+          "hypotheses": "The outer variable n is natural and strictly greater than one. The inner prime variable p is natural and both comparisons are strict.",
+          "reviewer": "site-review-DNKpaCOVxyXnkus-OrXioWoVLXnPg3kIcb24gFLVRvM",
+          "scope": "The target covers Cloitre's 13 April 2002 characterization in full. The recurrence conjectures and factorial-quotient question occur separately in COMMENTS paragraphs five and six.",
+          "source_statement": "The A049591 heading defines its terms. Benoit Cloitre's dated comment in COMMENTS paragraph four proposes that the sequence gives all n > 1 satisfying the stated absence of primes."
+        },
+        "dependencies": "The source's NAME and paragraph four plus its A000005 link supply all mathematical data. The target uses Mathlib natural-number primality, oddness and the cardinality of Nat.divisors.",
+        "domains": "Both variables use natural numbers. The bound n > 1 applies to both sides of the biconditional. The prime guard applies to the inner variable p.",
+        "evidence": {
+          "audit_sha256": "e080dee46fe3ac47932a7e17ab083d86b31d255b073753b284212ef5602edf84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bbcaff9cadf46b7ef7c5e611826774cfa732dc2dc0aa0501476c707e1f1ea906"
+        },
+        "nonvacuity": "The entry gives thirteen as a member, and the cited TrureTuring declaration gives 529 as an admissible input satisfying the gap condition while failing membership.",
+        "preparer": "site-publication-3caa4451010b80962b99952621a028f4eef3594e",
+        "reviewer": "site-review-DNKpaCOVxyXnkus-OrXioWoVLXnPg3kIcb24gFLVRvM",
+        "source_sha256": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89",
+        "target_digest": "fb50cff91108772b90b513869666f0c5e52c21dde9443cf33ace550ef7d290bd"
+      },
       "source": {
         "authors": [
           "Benoit Cloitre"
@@ -34,7 +58,7 @@
         "revision": "3caa4451010b80962b99952621a028f4eef3594e",
         "sha256": "c1646751f0332dc38ac43badf4d07f13f04e6bae60c83d6ddbbd70cd61b30d89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb50cff91108772b90b513869666f0c5e52c21dde9443cf33ace550ef7d290bd"
     }
   }
